@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woche 6 · Echt oder KI?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KI-Detektive">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1d2340">
+<link rel="stylesheet" href="style.css">
+<style>
+  .sub{margin:22px 0 10px;font-size:22px}
+  #scene{width:100%;max-width:900px;display:block;margin:0 auto;border-radius:16px;cursor:crosshair;touch-action:manipulation}
+  .found{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .found span{background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:6px 10px;font-size:16px}
+  .found span.open{background:#fff;border:2px dashed #c9cde0;color:#8a90a8}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">🖼️</div>
+  <h1>Woche 6 · Echt oder KI?<small>KI-Detektive</small></h1>
+  <div class="niveau"></div>
+  <a class="home" href="index.html">⌂ Start</a>
+</header>
+<main>
+<nav class="steps">
+  <button data-step="1">1 · Detektiv-Quiz</button>
+  <button data-step="2">2 · Fall des Tages</button>
+  <button data-step="3">3 · Ermittlung</button>
+  <button data-step="4">4 · Exit-Ticket</button>
+</nav>
+
+<section class="step" data-step="1">
+  <div class="card"><h2>🔍 Was weißt du noch von letzter Woche?</h2>
+  <p>Liegst du daneben, bekommst du einen Tipp und darfst es nochmal versuchen.</p></div>
+  <div id="quiz"></div>
+</section>
+
+<section class="step" data-step="2">
+  <div class="card center">
+    <div class="big">📷❓🤖</div>
+    <h2>Fall Nr. 6: Foto oder KI-Bild?</h2>
+    <p>Eure Lernbegleitung zeigt euch gleich <b>4 Bilder</b>. Manche sind echte Fotos, manche hat eine KI gemacht.</p>
+    <p><b>Stimmt ab: Echt oder KI? Und woran erkennt ihr es?</b></p>
+  </div>
+  <div class="card teacher">
+    <p><b>Vorbereitung:</b> Mach 2 Fotos ohne Personen (z. B. Pflanze auf der Fensterbank, Schulhof). Lass mit dem fobizz-Bildgenerator 2 ähnliche Bilder erstellen (Prompt z. B.: <i>„Foto einer Topfpflanze auf einer Fensterbank in einem Klassenzimmer, realistisch“</i>).</p>
+    <p><b>Ablauf:</b> Alle 4 Bilder gemischt per AirPlay zeigen. Abstimmung per fobizz-Umfrage. Danach auflösen und fragen: „Woran hättet ihr es erkennen können?“</p>
+    <p><b>Ziel:</b> KI-Bilder sehen oft täuschend echt aus. Man kann sie <b>nicht immer</b> sicher erkennen – darum ist es wichtig, nach der Quelle zu fragen.</p>
+  </div>
+</section>
+
+<section class="step" data-step="3">
+  <div class="card">
+    <h2>🕵️ Ermittlung: Die Bild-Detektive</h2>
+    <p>Heute lernst du, woran man KI-Bilder erkennen kann – und warum das manchmal trotzdem schwer ist. Es gibt <b>3 Stationen</b>.</p>
+  </div>
+
+  <h3 class="sub">🔎 Station 1: Finde die KI-Fehler!</h3>
+  <div class="card">
+    <p>Stell dir vor, dieses Bild hat eine KI gemalt. Sie hat dabei typische <b>KI-Fehler</b> gemacht. <b>Tippe auf die Fehler!</b></p>
+    <p class="hint" data-nv="1">Achte auf: <b>Finger, Beine, Buchstaben, Zahlen, Schatten, Räder</b>. Du musst <b>4 Fehler</b> finden.</p>
+    <p class="hint" data-nv="2">Du musst <b>5 Fehler</b> finden. Schau genau hin!</p>
+    <p class="hint" data-nv="3">Es sind <b>6 Fehler</b> versteckt. Findest du alle?</p>
+    <svg id="scene" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Park-Bild mit versteckten Fehlern">
+      <rect width="800" height="340" fill="#cfe8fb"/>
+      <rect y="330" width="800" height="170" fill="#9fd38a"/>
+      <!-- Sonne links -->
+      <circle cx="90" cy="80" r="40" fill="#f7c948"/>
+      <g stroke="#f7c948" stroke-width="6" stroke-linecap="round">
+        <line x1="90" y1="20" x2="90" y2="5"/><line x1="150" y1="80" x2="165" y2="80"/><line x1="133" y1="37" x2="144" y2="26"/><line x1="133" y1="123" x2="144" y2="134"/>
+      </g>
+      <!-- Wolke -->
+      <g fill="#fff"><circle cx="260" cy="70" r="26"/><circle cx="290" cy="60" r="32"/><circle cx="322" cy="72" r="24"/><rect x="250" y="70" width="80" height="24" rx="12"/></g>
+      <!-- Uhrturm -->
+      <rect x="330" y="120" width="80" height="215" fill="#c99a6b" stroke="#6b4b2a" stroke-width="3"/>
+      <polygon points="320,122 370,80 420,122" fill="#a0522d"/>
+      <circle cx="370" cy="172" r="30" fill="#fff" stroke="#1d2340" stroke-width="3"/>
+      <text x="370" y="156" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#1d2340">13</text>
+      <text x="397" y="177" font-size="12" font-family="Arial" text-anchor="middle" fill="#1d2340">3</text>
+      <text x="370" y="198" font-size="12" font-family="Arial" text-anchor="middle" fill="#1d2340">6</text>
+      <text x="344" y="177" font-size="12" font-family="Arial" text-anchor="middle" fill="#1d2340">9</text>
+      <line x1="370" y1="172" x2="370" y2="158" stroke="#1d2340" stroke-width="3"/><line x1="370" y1="172" x2="384" y2="178" stroke="#1d2340" stroke-width="3"/>
+      <rect x="355" y="270" width="30" height="65" fill="#6b4b2a"/>
+      <!-- Schild -->
+      <rect x="196" y="290" width="8" height="70" fill="#6b4b2a"/>
+      <rect x="140" y="250" width="120" height="50" rx="8" fill="#2fa968" stroke="#1d5e3f" stroke-width="3"/>
+      <text x="200" y="285" font-size="28" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#fff">PRAK</text>
+      <!-- Baum mit falschem Schatten -->
+      <ellipse cx="520" cy="345" rx="70" ry="12" fill="rgba(0,0,0,.25)"/>
+      <rect x="590" y="220" width="22" height="120" fill="#6b4b2a"/>
+      <circle cx="600" cy="195" r="70" fill="#3e9b4f"/>
+      <!-- Bank (richtig) -->
+      <rect x="650" y="300" width="110" height="12" fill="#a0522d"/><rect x="655" y="312" width="8" height="30" fill="#6b4b2a"/><rect x="747" y="312" width="8" height="30" fill="#6b4b2a"/>
+      <!-- Blumen (richtig) -->
+      <g><circle cx="60" cy="440" r="8" fill="#e5534b"/><circle cx="90" cy="455" r="8" fill="#f2c230"/><circle cx="120" cy="438" r="8" fill="#7a4fd6"/></g>
+      <!-- Fahrrad mit eckigen Rädern -->
+      <rect x="200" y="395" width="44" height="44" fill="none" stroke="#1d2340" stroke-width="5"/>
+      <rect x="275" y="395" width="44" height="44" fill="none" stroke="#1d2340" stroke-width="5"/>
+      <polyline points="222,417 255,385 297,417 265,417 222,417" fill="none" stroke="#e5534b" stroke-width="5"/>
+      <line x1="255" y1="385" x2="252" y2="372" stroke="#1d2340" stroke-width="4"/><line x1="290" y1="380" x2="300" y2="372" stroke="#1d2340" stroke-width="4"/>
+      <!-- Hund mit 5 Beinen -->
+      <ellipse cx="480" cy="405" rx="48" ry="22" fill="#b07a45"/>
+      <circle cx="532" cy="388" r="18" fill="#b07a45"/><circle cx="538" cy="384" r="3" fill="#1d2340"/>
+      <ellipse cx="524" cy="376" rx="6" ry="12" fill="#8a5a2b"/>
+      <g fill="#8a5a2b"><rect x="445" y="420" width="8" height="30"/><rect x="462" y="420" width="8" height="30"/><rect x="479" y="420" width="8" height="30"/><rect x="496" y="420" width="8" height="30"/><rect x="513" y="420" width="8" height="30"/></g>
+      <path d="M432 400 Q415 385 420 372" stroke="#8a5a2b" stroke-width="6" fill="none"/>
+      <!-- Hand mit 6 Fingern -->
+      <g fill="#f2c9a0" stroke="#b5835a" stroke-width="2">
+        <rect x="688" y="370" width="64" height="60" rx="20"/>
+        <rect x="690" y="330" width="10" height="46" rx="5"/><rect x="702" y="322" width="10" height="54" rx="5"/><rect x="714" y="318" width="10" height="58" rx="5"/>
+        <rect x="726" y="322" width="10" height="54" rx="5"/><rect x="738" y="330" width="10" height="46" rx="5"/>
+        <rect x="750" y="378" width="30" height="11" rx="5" transform="rotate(-25 750 383)"/>
+      </g>
+    </svg>
+    <div id="sceneMsg" class="feedback" style="margin-top:10px">Tippe auf eine Stelle im Bild.</div>
+    <div class="found" id="found"></div>
+  </div>
+
+  <div id="part2" hidden>
+    <h3 class="sub">🎨 Station 2: Selbst KI-Bilder machen</h3>
+    <div class="hint">⚠️ <b>Führerschein-Regel:</b> Keine Fotos von Menschen hochladen und keine echten Personen in den Prompt schreiben!</div>
+    <div class="task">
+      <b>📌 Auftrag</b>
+      <div data-nv="1">
+        <ol>
+          <li>Öffne den <b>fobizz-Bildgenerator</b>.</li>
+          <li>Probiere diesen Prompt: <i>„Ein Hund, der auf einem Fahrrad durch einen Park fährt, lustig, bunt“</i></li>
+          <li>Suche im Bild nach KI-Fehlern: Beine? Räder? Buchstaben?</li>
+          <li>Speichere das Bild und lege es in <b>Keynote</b> auf eine Folie. Schreibe dazu: <i>„Ich habe diesen Fehler gefunden: …“</i></li>
+        </ol>
+      </div>
+      <div data-nv="2">
+        <ol>
+          <li>Erstelle im <b>fobizz-Bildgenerator</b> 2 Bilder mit eigenen Prompts (Tiere, Orte, Fantasie).</li>
+          <li>Untersuche jedes Bild mit der Detektiv-Lupe: Findest du KI-Fehler?</li>
+          <li>Lege beide Bilder in <b>Keynote</b> auf je eine Folie. Schreibe den Prompt und die gefundenen Fehler dazu.</li>
+        </ol>
+      </div>
+      <div data-nv="3">
+        <ol>
+          <li>Versuche im <b>fobizz-Bildgenerator</b> ein Bild zu erstellen, das <b>möglichst echt</b> aussieht (z. B. „realistisches Foto von …“).</li>
+          <li>Erstelle ein zweites Bild mit Text darauf (z. B. ein Schild mit einem Wort). Klappt die Schrift?</li>
+          <li>Baue in <b>Keynote</b> eine Mini-Galerie. Beurteile: Woran kann man deine Bilder noch als KI erkennen – und woran nicht mehr?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div id="part3" hidden>
+    <h3 class="sub">🛡️ Station 3: Was mache ich mit Bildern im Netz?</h3>
+    <div id="st3"></div>
+  </div>
+
+  <div class="card center" id="rule" hidden>
+    <div class="big">🕵️</div>
+    <h3>Die Detektiv-Regel der Woche</h3>
+    <p style="font-size:21px"><b>Ein Bild kann echt aussehen und trotzdem erfunden sein. Ich frage: Wer hat es gemacht? Woher kommt es?</b></p>
+  </div>
+</section>
+
+<section class="step" data-step="4">
+  <div class="card"><h2>🎫 Exit-Ticket</h2></div>
+  <div id="exit"></div>
+</section>
+</main>
+
+<script src="common.js"></script>
+<script>
+KI.initSteps();
+KI.initNiveau();
+
+KI.quiz(document.getElementById('quiz'), [
+  {q:'Warum flunkert eine KI manchmal?', a:['Sie will uns ärgern.','Sie wählt Wörter, die oft vorkommen – auch wenn sie falsch sind.','Sie hat schlechte Laune.'], c:1,
+   h:'Denk an den Wort-Würfel mit der Hauptstadt von Australien.',
+   e:'Genau: Die KI nimmt, was <b>oft</b> in Texten steht. Das muss nicht <b>richtig</b> sein.'},
+  {q:'Wie nennt man es, wenn eine KI etwas Falsches erfindet und sicher klingt?', a:['Halluzination','Programmierung','Explosion'], c:0,
+   h:'Das Wort klingt ein bisschen wie „Hallo“ und beschreibt, dass man Dinge sieht, die es nicht gibt.',
+   e:'Das heißt <b>Halluzination</b>.'},
+  {q:'Was machst du mit einer wichtigen KI-Antwort?', a:['Sofort glauben','Mit einer zweiten Quelle prüfen','Ignorieren'], c:1,
+   h:'Wie lautete die Detektiv-Regel von letzter Woche?',
+   e:'Richtig: Wichtige KI-Antworten prüfst du mit einer <b>zweiten Quelle</b>, zum Beispiel Klexikon.'}
+], () => KI.markDone(1));
+
+/* ---------- Station 1: Fehler im Bild finden ---------- */
+const ERR = [
+  {id:'hand',  x:722, y:370, r:62, name:'✋ 6 Finger',      e:'Die Hand hat <b>6 Finger</b>! KI malt Hände oft falsch, weil Finger auf Fotos ganz verschieden aussehen.', hint:'Schau dir die Hand rechts unten genau an. Zähl mal!'},
+  {id:'dog',   x:485, y:415, r:62, name:'🐕 5 Beine',       e:'Der Hund hat <b>5 Beine</b>. KI zählt nicht – sie malt, was ungefähr passt.', hint:'Zähl die Beine der Tiere!'},
+  {id:'sign',  x:200, y:275, r:62, name:'🪧 „PRAK“',        e:'Auf dem Schild steht <b>„PRAK“</b> statt „PARK“. KI-Bilder haben oft verdrehte Buchstaben.', hint:'Lies alle Wörter im Bild laut vor.'},
+  {id:'clock', x:370, y:172, r:42, name:'🕐 Uhr mit 13',    e:'Die Uhr zeigt oben eine <b>13</b>. Eine Uhr hat nur 12 Zahlen!', hint:'Schau dir die Zahlen auf der Turmuhr an.'},
+  {id:'shadow',x:520, y:345, r:58, name:'🌳 falscher Schatten', e:'Die Sonne scheint von <b>links</b>. Der Schatten des Baums müsste nach <b>rechts</b> fallen. KI versteht Licht nicht wirklich.', hint:'Wo ist die Sonne? Und wohin zeigen die Schatten?'},
+  {id:'bike',  x:260, y:417, r:68, name:'🚲 eckige Räder',  e:'Das Fahrrad hat <b>eckige Räder</b>. Damit kann man nicht fahren!', hint:'Schau dir die Fahrzeuge im Bild an. Würden sie fahren?'}
+];
+const NEED = {1:4, 2:5, 3:6};
+let foundIds = [], misses = 0;
+function need(){ return NEED[KI.niveau()]; }
+function renderFound(){
+  document.getElementById('found').innerHTML = ERR.map(e => foundIds.includes(e.id) ? `<span>${e.name}</span>` : '').join('') +
+    Array.from({length: Math.max(0, need() - foundIds.length)}, () => '<span class="open">❓ noch versteckt</span>').join('');
+}
+function mark(e){
+  const svg = document.getElementById('scene');
+  const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx', e.x); c.setAttribute('cy', e.y); c.setAttribute('r', e.r - 10);
+  c.setAttribute('fill','none'); c.setAttribute('stroke','#e5534b'); c.setAttribute('stroke-width','6');
+  svg.appendChild(c);
+}
+document.getElementById('scene').addEventListener('click', ev => {
+  const svg = ev.currentTarget, pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const msg = document.getElementById('sceneMsg');
+  const hit = ERR.find(e => Math.hypot(p.x - e.x, p.y - e.y) < e.r);
+  if (hit && !foundIds.includes(hit.id)) {
+    foundIds.push(hit.id); misses = 0; mark(hit);
+    msg.innerHTML = `✅ <b>Gefunden!</b> ${hit.e}`;
+    renderFound();
+    if (foundIds.length >= need()) {
+      msg.innerHTML += `<br><br>🎉 <b>Super, du hast ${foundIds.length} KI-Fehler gefunden!</b>` +
+        (KI.niveau() === 3 ? '<br><b>★★★ Denkfrage:</b> Warum macht eine KI solche Fehler, obwohl sie Millionen Bilder gesehen hat?' : '');
+      ['part2','part3','rule'].forEach(id => document.getElementById(id).hidden = false);
+      KI.applyNiveau(); KI.markDone(3);
+    }
+  } else if (hit) {
+    msg.innerHTML = '👍 Den Fehler hast du schon gefunden. Such weiter!';
+  } else {
+    misses++;
+    const open = ERR.filter(e => !foundIds.includes(e.id));
+    msg.innerHTML = misses >= 3 && open.length
+      ? `🤔 Da ist alles in Ordnung. 💡 <b>Tipp:</b> ${open[Math.floor(Math.random()*open.length)].hint}`
+      : '🤔 Da ist alles in Ordnung. Such weiter!';
+  }
+});
+KI.onNiveau(renderFound);
+renderFound();
+
+/* ---------- Station 3 ---------- */
+KI.quiz(document.getElementById('st3'), [
+  {q:'Du siehst im Internet ein Foto: Ein Hai schwimmt durch eine Stadt. Was machst du?', a:['Sofort an alle schicken','Prüfen: Wer hat es gemacht? Gibt es andere Quellen?','Glauben, weil es echt aussieht'], c:1,
+   h:'Denk an die Detektiv-Regel: Ein Bild kann echt aussehen und trotzdem erfunden sein.',
+   e:'Richtig! Erst prüfen, dann teilen. Gerade bei überraschenden Bildern.'},
+  {q:'Darf man mit KI ein Bild von einer Mitschülerin machen, auf dem sie etwas Peinliches tut?', a:['Ja, ist ja nur Spaß.','Nein, das verletzt sie und ihre Rechte.'], c:1,
+   h:'Wie würdest du dich fühlen, wenn jemand so ein Bild von dir macht?',
+   e:'Nein! So etwas verletzt andere. Jede:r entscheidet selbst über das eigene Bild.'},
+  {q:'Kann man KI-Bilder <b>immer</b> sicher an Fehlern erkennen?', a:['Ja, immer.','Nein, manche sehen perfekt echt aus.'], c:1,
+   h:'Erinnere dich an den Fall des Tages: Habt ihr alle Bilder richtig erkannt?',
+   e:'Leider nein. KI-Bilder werden immer besser. Darum ist die Frage nach der <b>Quelle</b> so wichtig.'}
+]);
+
+KI.exitTicket(document.getElementById('exit'), 6,
+  {q:'Woran kann man KI-Bilder <b>manchmal</b> erkennen?', a:['An zu vielen Fingern oder Quatsch-Buchstaben','Daran, dass sie bunt sind','An der Größe des Bildes'], c:0,
+   h:'Denk an die Fehler, die du im Park-Bild gefunden hast.',
+   e:'Genau: Falsche Finger, Beine, Buchstaben oder Schatten sind typische <b>KI-Fehler</b>.'},
+  'Welcher KI-Fehler hat dich am meisten überrascht? Warum?');
+</script>
+</body>
+</html>

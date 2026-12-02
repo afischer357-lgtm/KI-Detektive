@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woche 8 · Super oder gefährlich?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KI-Detektive">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1d2340">
+<link rel="stylesheet" href="style.css">
+<style>
+  .sub{margin:22px 0 10px;font-size:22px}
+  .scen{text-align:center}
+  .scen .em{font-size:70px}
+  .scen .txt{font-size:22px;font-weight:700;margin:8px 0 16px}
+  .amp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .amp button{border:3px solid #e2e5ef;background:#fff;border-radius:16px;padding:14px 18px;font-size:19px;font-weight:700;cursor:pointer;min-width:170px;color:var(--ink)}
+  .cr{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-top:14px}
+  .cr div{border-radius:14px;padding:12px}
+  .cr .c{background:var(--green-l)} .cr .r{background:var(--red-l)}
+  @media (max-width:600px){.cr{grid-template-columns:1fr}}
+  .args label{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;border:3px solid #e2e5ef;font-size:18px}
+  .args input{width:26px;height:26px;flex:none}
+  .args label.on{border-color:var(--purple);background:var(--purple-l)}
+  .pos{display:flex;gap:10px;flex-wrap:wrap}
+  .pos button.on{outline:4px solid var(--ink)}
+  .standpoint{border:4px solid var(--ink);border-radius:22px;padding:20px;background:linear-gradient(135deg,#fff,#ece4fb)}
+  .myamp{display:flex;flex-wrap:wrap;gap:8px}
+  .myamp span{background:#fff;border-radius:12px;padding:6px 10px;border:2px solid #e2e5ef}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">🤔</div>
+  <h1>Woche 8 · Super oder gefährlich?<small>KI-Detektive</small></h1>
+  <div class="niveau"></div>
+  <a class="home" href="index.html">⌂ Start</a>
+</header>
+<main>
+<nav class="steps">
+  <button data-step="1">1 · Detektiv-Quiz</button>
+  <button data-step="2">2 · Fall des Tages</button>
+  <button data-step="3">3 · Ermittlung</button>
+  <button data-step="4">4 · Exit-Ticket</button>
+</nav>
+
+<section class="step" data-step="1">
+  <div class="card"><h2>🔍 Was weißt du noch von letzter Woche?</h2>
+  <p>Liegst du daneben, bekommst du einen Tipp und darfst es nochmal versuchen.</p></div>
+  <div id="quiz"></div>
+</section>
+
+<section class="step" data-step="2">
+  <div class="card center">
+    <div class="big">📚🤖❓</div>
+    <h2>Fall Nr. 8: Die große Frage</h2>
+    <p style="font-size:24px"><b>„Sollen Kinder KI für ihre Hausaufgaben benutzen dürfen?“</b></p>
+    <p>Was meinst du? Ja – Nein – Kommt drauf an?</p>
+  </div>
+  <div class="card teacher">
+    <p><b>Positionslinie:</b> fobizz-Umfrage mit 3 Antworten („Ja“ / „Nein“ / „Kommt drauf an“). Ergebnis zeigen, aber noch nicht diskutieren. Am Ende der Stunde dieselbe Umfrage wiederholen: Hat sich etwas verändert?</p>
+    <p><b>Alternative ohne Gerät:</b> Die Lernenden stellen sich im Raum auf eine Linie (links Ja, rechts Nein).</p>
+    <p><b>Ziel der Stunde:</b> Die Lernenden wägen Chancen und Risiken ab und begründen eine eigene Meinung. Es gibt kein Richtig oder Falsch – aber gute und schwache Begründungen.</p>
+  </div>
+</section>
+
+<section class="step" data-step="3">
+  <div class="card">
+    <h2>🕵️ Ermittlung: Die KI-Ampel</h2>
+    <p>Heute bist du Richter:in. Du entscheidest, wo KI <b>super</b> ist und wo sie <b>gefährlich</b> sein kann. Es gibt <b>3 Stationen</b>.</p>
+  </div>
+
+  <h3 class="sub">🚦 Station 1: Stell die Ampel!</h3>
+  <div class="hint" data-nv="1 2">Hier gibt es <b>kein Richtig oder Falsch</b>. Entscheide nach deiner Meinung. Danach siehst du, welche Chancen und Risiken es gibt.</div>
+  <div id="amp"></div>
+
+  <div id="part2" hidden>
+    <h3 class="sub">⚖️ Station 2: Chance oder Risiko?</h3>
+    <div id="st2"></div>
+  </div>
+
+  <div id="part3" hidden>
+    <h3 class="sub">🗣️ Station 3: Deine Meinung zur großen Frage</h3>
+    <div class="card">
+      <p style="font-size:20px"><b>„Sollen Kinder KI für ihre Hausaufgaben benutzen dürfen?“</b></p>
+      <p><b>1. Wähle deine Position:</b></p>
+      <div class="pos" id="pos">
+        <button class="btn green" data-p="Ja">👍 Ja</button>
+        <button class="btn red" data-p="Nein">👎 Nein</button>
+        <button class="btn yellow" data-p="Kommt drauf an">🤔 Kommt drauf an</button>
+      </div>
+      <div id="argBox" hidden>
+        <p style="margin-top:16px"><b>2. Wähle 2 Argumente, die zu deiner Meinung passen:</b></p>
+        <div class="args" id="args"></div>
+        <p><b>3. Schreibe ein eigenes Argument:</b></p>
+        <div class="hint" data-nv="1">Satzanfang: <i>„Ich finde das …, weil …“</i> oder <i>„Ein Beispiel dafür ist …“</i></div>
+        <div class="hint" data-nv="3">★★★ Schreibe auch ein <b>Gegenargument</b> und erkläre, warum du trotzdem bei deiner Meinung bleibst.</div>
+        <textarea id="own" placeholder="Mein Argument …"></textarea>
+        <button class="btn" id="spBtn" style="margin-top:10px">Meinen Standpunkt zeigen</button>
+        <div id="sp" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="part4" hidden>
+    <div class="task">
+      <b>📌 Auftrag</b>
+      <ol>
+        <li>Mache einen <b>Screenshot</b> von deinem Standpunkt.</li>
+        <li>Lade ihn auf die <b>fobizz-Pinnwand</b> in die passende Spalte: <b>Pro</b>, <b>Contra</b> oder <b>Kommt drauf an</b>.</li>
+        <li>Lies 2 Standpunkte aus einer <b>anderen</b> Spalte. Welches Argument findest du gut?</li>
+      </ol>
+    </div>
+    <div class="card center">
+      <div class="big">🕵️</div>
+      <h3>Die Detektiv-Regel der Woche</h3>
+      <p style="font-size:21px"><b>KI ist nicht gut oder böse. Es kommt darauf an, wofür und wie Menschen sie benutzen.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="step" data-step="4">
+  <div class="card"><h2>🎫 Exit-Ticket</h2></div>
+  <div id="exit"></div>
+</section>
+</main>
+
+<script src="common.js"></script>
+<script>
+KI.initSteps();
+KI.initNiveau();
+
+KI.quiz(document.getElementById('quiz'), [
+  {q:'Warum war die Monster-Maschine am Anfang unfair?', a:['Ihre Trainingsdaten waren einseitig.','Sie mochte rote Monster nicht.','Sie war kaputt.'], c:0,
+   h:'Welche Farben hatten die Monster, mit denen die Maschine gelernt hat?',
+   e:'Genau: <b>Einseitige Trainingsdaten</b> machen eine unfaire KI.'},
+  {q:'Wie nennt man es, wenn eine KI wegen einseitiger Daten unfair entscheidet?', a:['Bonus','Bias','Bug'], c:1,
+   h:'Das Wort klingt wie „Bei-es“ und bedeutet so viel wie Schieflage.',
+   e:'Das heißt <b>Bias</b>.'},
+  {q:'Wie wurde die Monster-Maschine fairer?', a:['Mit vielfältigeren Trainingsdaten','Mit mehr Strom','Mit einer neuen Farbe'], c:0,
+   h:'Was hast du in Station 3 gemacht, damit die Maschine besser wird?',
+   e:'Richtig: Mit <b>vielfältigen Trainingsdaten</b> lernt die KI, worauf es wirklich ankommt.'}
+], () => KI.markDone(1));
+
+/* ---------- Station 1: KI-Ampel ---------- */
+const SC = [
+  {em:'🩻', t:'Eine KI hilft Ärzt:innen, auf Röntgenbildern Krankheiten früher zu erkennen.',
+   c:'Krankheiten werden früher entdeckt. Das kann Leben retten.', r:'Die KI kann sich irren. Ärzt:innen müssen immer selbst prüfen.'},
+  {em:'📝', t:'Ein Kind lässt die KI seine ganze Hausaufgabe schreiben.',
+   c:'Es spart Zeit.', r:'Das Kind lernt nichts. Und die KI kann Fehler machen.'},
+  {em:'🌍', t:'Eine Übersetzer-App hilft einem neuen Mitschüler, der noch kein Deutsch spricht.',
+   c:'Ihr könnt euch sofort verständigen.', r:'Die Übersetzung ist manchmal falsch oder komisch.'},
+  {em:'🎭', t:'Jemand macht mit KI ein falsches Video, in dem eine echte Person Dinge sagt, die sie nie gesagt hat.',
+   c:'Höchstens als klar erkennbarer Spaß.', r:'Damit kann man Lügen verbreiten und Menschen schaden. Das nennt man Deepfake.'},
+  {em:'🚗', t:'Ein Auto fährt mit KI ganz allein durch die Stadt.',
+   c:'Die KI wird nie müde oder abgelenkt.', r:'In ungewohnten Situationen kann sie Fehler machen. Wer ist dann schuld?'},
+  {em:'📹', t:'Eine Kamera mit Gesichtserkennung beobachtet den Schulhof.',
+   c:'Vielleicht mehr Sicherheit.', r:'Alle werden ständig überwacht. Die Privatsphäre ist weg – und die KI kann Menschen verwechseln.'},
+  {em:'➗', t:'Eine KI erklärt dir eine Matheaufgabe Schritt für Schritt.',
+   c:'Du bekommst Hilfe, wenn niemand da ist.', r:'Die Erklärung kann falsch sein. Du musst mitdenken.'}
+];
+const AMP = [['🟢','super','#1f9d6b'],['🟡','kommt drauf an','#f4b740'],['🔴','gefährlich','#d9473f']];
+let si = 0; const choices = [];
+function showScen(){
+  const box = document.getElementById('amp');
+  if (si >= SC.length){
+    box.innerHTML = `<div class="card"><h3>🚦 Deine Ampel</h3><div class="myamp">${
+      SC.map((s,i)=>`<span>${AMP[choices[i]][0]} ${s.em}</span>`).join('')}</div>
+      <p style="margin-top:12px">🟢 ${choices.filter(c=>c===0).length}× super · 🟡 ${choices.filter(c=>c===1).length}× kommt drauf an · 🔴 ${choices.filter(c=>c===2).length}× gefährlich</p>
+      <p data-nv="3"><b>★★★ Denkfrage:</b> Was haben die Beispiele gemeinsam, die du rot gemacht hast?</p></div>`;
+    KI.applyNiveau();
+    document.getElementById('part2').hidden = false;
+    return;
+  }
+  const s = SC[si];
+  box.innerHTML = `<div class="card scen"><div class="qcount">Beispiel ${si+1} von ${SC.length}</div>
+    <div class="progress"><div style="width:${si/SC.length*100}%"></div></div>
+    <div class="em">${s.em}</div><div class="txt">${s.t}</div>
+    <div class="amp">${AMP.map((a,j)=>`<button data-j="${j}">${a[0]} ${a[1]}</button>`).join('')}</div><div id="cr"></div></div>`;
+  box.querySelectorAll('.amp button').forEach(b => b.onclick = () => {
+    const j = +b.dataset.j; choices[si] = j;
+    box.querySelectorAll('.amp button').forEach(x => { x.disabled = true; x.style.opacity = x===b ? 1 : .4; });
+    b.style.borderColor = AMP[j][2];
+    document.getElementById('cr').innerHTML = `<div class="cr"><div class="c">👍 <b>Chance:</b> ${s.c}</div><div class="r">⚠️ <b>Risiko:</b> ${s.r}</div></div>
+      <button class="btn" style="margin-top:12px" id="nx">Weiter ➜</button>`;
+    document.getElementById('nx').onclick = () => { si++; showScen(); };
+  });
+}
+showScen();
+
+/* ---------- Station 2 ---------- */
+const CH='👍 Chance', RI='⚠️ Risiko';
+KI.quiz(document.getElementById('st2'), [
+  {q:'„Die KI kann Menschen mit Sehbehinderung vorlesen, was auf einem Schild steht.“', a:[CH,RI], c:0, h:'Hilft das jemandem oder schadet es jemandem?', e:'Eine <b>Chance</b>: KI kann Menschen im Alltag unterstützen.'},
+  {q:'„Die KI erfindet eine Antwort und klingt dabei ganz sicher.“', a:[CH,RI], c:1, h:'Denk an Woche 5: Wie hieß das, wenn die KI flunkert?', e:'Ein <b>Risiko</b>: Halluzinationen. Darum immer prüfen!'},
+  {q:'„Eine KI hat nur mit einseitigen Daten gelernt und entscheidet unfair.“', a:[CH,RI], c:1, h:'Erinnere dich an die schiefe Monster-Maschine.', e:'Ein <b>Risiko</b>: Bias. Einseitige Daten machen eine unfaire KI.'},
+  {q:'„Mit KI kann man Ideen für eine Geschichte sammeln, wenn man nicht weiterweiß.“', a:[CH,RI], c:0, h:'Ist das hilfreich, wenn du die Geschichte danach selbst schreibst?', e:'Eine <b>Chance</b>: KI als Ideen-Helfer – das Schreiben machst du selbst.'},
+  {q:'„Jemand gibt im KI-Chat seine Adresse und sein Passwort ein.“', a:[CH,RI], c:1, h:'Denk an deinen KI-Führerschein aus Woche 4.', e:'Ein <b>Risiko</b>: Persönliche Daten gehören nicht in einen Chat.'},
+  {q:'„Eine KI hilft Forschenden, schneller neue Medikamente zu finden.“', a:[CH,RI], c:0, h:'Wem könnte das am Ende helfen?', e:'Eine <b>Chance</b>: KI kann bei großen Aufgaben in der Forschung helfen.'}
+], () => { document.getElementById('part3').hidden = false; KI.applyNiveau(); });
+
+/* ---------- Station 3: Standpunkt ---------- */
+const ARGS = [
+  'KI kann mir etwas erklären, wenn ich es nicht verstehe.',
+  'Wenn die KI alles macht, lerne ich selbst nichts.',
+  'KI kann Fehler machen – das merke ich vielleicht nicht.',
+  'Mit KI kann ich Ideen sammeln und dann selbst weiterarbeiten.',
+  'Es ist unfair, wenn manche KI nutzen und andere nicht.',
+  'Im späteren Leben muss ich sowieso lernen, gut mit KI umzugehen.',
+  'Es kommt darauf an, ob die KI hilft oder alles für mich macht.'
+];
+let position = null;
+document.querySelectorAll('#pos button').forEach(b => b.onclick = () => {
+  position = b.dataset.p;
+  document.querySelectorAll('#pos button').forEach(x => x.classList.toggle('on', x===b));
+  document.getElementById('argBox').hidden = false; KI.applyNiveau();
+});
+document.getElementById('args').innerHTML = ARGS.map((a,i)=>`<label><input type="checkbox" data-i="${i}"><span>${a}</span></label>`).join('');
+document.querySelectorAll('#args input').forEach(cb => cb.onchange = () => {
+  const on = [...document.querySelectorAll('#args input')].filter(x=>x.checked);
+  if (on.length > 2) cb.checked = false;
+  document.querySelectorAll('#args label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+});
+document.getElementById('spBtn').onclick = () => {
+  const picked = [...document.querySelectorAll('#args input')].filter(x=>x.checked).map(x=>ARGS[+x.dataset.i]);
+  const own = document.getElementById('own').value.trim();
+  const sp = document.getElementById('sp');
+  if (picked.length < 2) { sp.innerHTML = '<div class="hint">Wähle bitte <b>2 Argumente</b> aus.</div>'; return; }
+  if (own.length < 10) { sp.innerHTML = '<div class="hint">Schreibe bitte noch ein <b>eigenes Argument</b> (mindestens einen Satz).</div>'; return; }
+  const esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const nick = KI.get('kiNick','') || 'KI-Detektiv:in';
+  sp.innerHTML = `<div class="standpoint"><h3>🗣️ Mein Standpunkt</h3>
+    <p><b>Sollen Kinder KI für ihre Hausaufgaben benutzen dürfen?</b></p>
+    <p style="font-size:24px"><b>${position === 'Ja' ? '👍' : position === 'Nein' ? '👎' : '🤔'} ${position}</b></p>
+    <ul>${picked.map(p=>`<li>${esc(p)}</li>`).join('')}<li><i>${esc(own)}</i></li></ul>
+    <p style="color:#5b6382">– ${esc(nick)}</p></div>`;
+  document.getElementById('part4').hidden = false; KI.markDone(3);
+};
+
+KI.exitTicket(document.getElementById('exit'), 8,
+  {q:'Welcher Satz über KI stimmt am besten?', a:['KI ist immer gut.','KI ist immer gefährlich.','KI hat Chancen und Risiken – es kommt darauf an, wie Menschen sie nutzen.'], c:2,
+   h:'Erinnere dich an deine Ampel: Hattest du nur grüne oder nur rote Lichter?',
+   e:'Genau! KI ist ein Werkzeug. <b>Menschen entscheiden</b>, wofür sie es nutzen.'},
+  'Ist KI für dich eher super oder eher gefährlich? Begründe in 2 Sätzen.');
+</script>
+</body>
+</html>
